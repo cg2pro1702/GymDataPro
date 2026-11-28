@@ -61,11 +61,11 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   line-height: 1.4;
 }
 
-.text-[10px] {
+.text-10px {
   font-size: 0.7rem; /* 11.9px en lugar de 10px */
 }
 
-.text-[11px] {
+.text-11px {
   font-size: 0.75rem; /* 12.75px en lugar de 11px */
 }
 
