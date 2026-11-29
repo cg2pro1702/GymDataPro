@@ -286,7 +286,7 @@ export default function Legajo() {
             <option value="">Todos los grupos</option>
             {gruposDelUsuario.map(g => (
               <option key={g.IdGrupo} value={g.IdGrupo}>
-                #{g.IdGrupo} - {g['Nombre Grupo'].substring(0, 25)}
+                #{g.IdGrupo} - {g['Nombre Grupo']}
               </option>
             ))}
           </select>

@@ -104,13 +104,15 @@ export default function Asistencia() {
       asistActualizada.forEach(a => { map[String(a.IdGimnasta)] = { estado: a.Estado, id: a.ID }; });
       setAsistenciasExistentes(map);
       
-      const gimnastasDelGrupo = gimnastas.filter(g => String(g.Grupo) === String(grupoSel.IdGrupo));
-      const inicial = {};
-      gimnastasDelGrupo.forEach(g => {
-        const id = String(g['Submission ID']);
-        inicial[id] = map[id]?.estado || null;
-      });
-      setAsistencias(inicial);
+      const gimnastasDelGrupo = gimnastas.filter(g => 
+          String(g.Grupo) === String(grupoSel.IdGrupo) && g.Status === 'Activo'
+        );
+        const inicial = {};
+        gimnastasDelGrupo.forEach(g => {
+          const id = String(g['Submission ID']);
+          inicial[id] = map[id]?.estado || null;
+        });
+        setAsistencias(inicial);
 
     } catch (err) { 
       mostrarMsg('Error al guardar', false); 
@@ -124,10 +126,10 @@ export default function Asistencia() {
 
   const gimnastasDelGrupo = useMemo(() => {
     if (!grupoSel) return [];
-    let filtrados = gimnastas.filter(g => String(g.Grupo) === String(grupoSel.IdGrupo));
-    if (!isAdmin) filtrados = filtrados.filter(g => g.Status === 'Activo');
-    return filtrados;
-  }, [grupoSel, gimnastas, isAdmin]);
+    return gimnastas.filter(g => 
+      String(g.Grupo) === String(grupoSel.IdGrupo) && g.Status === 'Activo'
+    );
+  }, [grupoSel, gimnastas]);
 
   if (loadingData) return <div className="flex justify-center py-12"><Loader2 className="w-8 h-8 text-gold animate-spin" /></div>;
 

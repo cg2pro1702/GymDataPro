@@ -35,12 +35,24 @@ export default function Gimnastas() {
   const [busqueda, setBusqueda] = useState('');
   const [filtroCategoria, setFiltroCategoria] = useState('');
   const [filtroNivel, setFiltroNivel] = useState('');
-  const [filtroStatus, setFiltroStatus] = useState('');
+  const [filtroGrupo, setFiltroGrupo] = useState('');
+  const [filtroStatus, setFiltroStatus] = useState('Activo'); // ✅ Default: Activo
 
   const nivelesUnicos = useMemo(() => {
     const niveles = [...new Set(gimnastas.map(g => g.Nivel).filter(Boolean))];
     return niveles.sort();
   }, [gimnastas]);
+
+  // ✅ Grupos disponibles según el rol
+  const gruposDisponibles = useMemo(() => {
+    if (isAdmin) {
+      return grupos;
+    } else {
+      return grupos.filter(g => 
+        String(g['Profesor(es)']).split(',').map(s => s.trim()).includes(user.Usuario)
+      );
+    }
+  }, [grupos, user, isAdmin]);
 
   // ✅ FILTRO: Admin ve todo, Profesor solo ve Activos
   const gimnastasFiltradosPorRol = useMemo(() => {
@@ -81,15 +93,18 @@ export default function Gimnastas() {
     return g ? g['Profesor(es)'] : '';
   };
 
+  // ✅ Filtros aplicados (incluye Status solo si es Admin)
   const filtrados = useMemo(() => {
     return gimnastasFiltradosPorRol.filter(g => {
       const matchNombre = g['Nombre y Apellido']?.toLowerCase().includes(busqueda.toLowerCase());
       const matchCategoria = !filtroCategoria || g.Categoria === filtroCategoria;
       const matchNivel = !filtroNivel || g.Nivel === filtroNivel;
-      const matchStatus = !filtroStatus || g.Status === filtroStatus;
-      return matchNombre && matchCategoria && matchNivel && matchStatus;
+      const matchGrupo = !filtroGrupo || String(g.Grupo) === String(filtroGrupo);
+      // ✅ Solo aplicar filtro de status si es Admin (profesor ya filtra en gimnastasFiltradosPorRol)
+      const matchStatus = isAdmin ? (!filtroStatus || g.Status === filtroStatus) : true;
+      return matchNombre && matchCategoria && matchNivel && matchGrupo && matchStatus;
     });
-  }, [gimnastasFiltradosPorRol, busqueda, filtroCategoria, filtroNivel, filtroStatus]);
+  }, [gimnastasFiltradosPorRol, busqueda, filtroCategoria, filtroNivel, filtroGrupo, filtroStatus, isAdmin]);
 
   const porCategoria = useMemo(() => {
     const obj = {};
@@ -137,11 +152,23 @@ export default function Gimnastas() {
       </div>
       
       <div className="grid grid-cols-2 gap-2">
-        <select value={filtroStatus} onChange={e => setFiltroStatus(e.target.value)} className="bg-darkCard border border-gray-800 rounded-xl p-2.5 text-xs focus:border-gold focus:outline-none">
-          <option value="">Todos los status</option>
-          <option value="Activo">Activo</option>
-          <option value="Inactivo">Inactivo</option>
+        <select value={filtroGrupo} onChange={e => setFiltroGrupo(e.target.value)} className="bg-darkCard border border-gray-800 rounded-xl p-2.5 text-xs focus:border-gold focus:outline-none">
+          <option value="">Todos los grupos</option>
+          {gruposDisponibles.map(g => (
+            <option key={g.IdGrupo} value={g.IdGrupo}>
+              #{g.IdGrupo} - {g['Nombre Grupo']}
+            </option>
+          ))}
         </select>
+        
+        {/* ✅ Filtro de Status - SOLO PARA ADMIN */}
+        {isAdmin && (
+          <select value={filtroStatus} onChange={e => setFiltroStatus(e.target.value)} className="bg-darkCard border border-gray-800 rounded-xl p-2.5 text-xs focus:border-gold focus:outline-none">
+            <option value="">Todos los status</option>
+            <option value="Activo">Activo</option>
+            <option value="Inactivo">Inactivo</option>
+          </select>
+        )}
       </div>
 
       <div className="space-y-5">

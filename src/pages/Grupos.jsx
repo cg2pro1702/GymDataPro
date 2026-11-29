@@ -243,7 +243,7 @@ export default function Grupos() {
                 {/* Info del profesor */}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <div className="font-bold text-sm truncate">{profesor}</div>
+                    <div className="font-bold text-sm break-words">{profesor}</div>
                     {esAdmin && (
                       <span className="inline-flex items-center gap-0.5 text-[9px] px-1.5 py-0.5 rounded-full bg-gold/20 text-gold font-bold">
                         ADMIN
