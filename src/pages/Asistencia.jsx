@@ -206,34 +206,34 @@ export default function Asistencia() {
             
             return (
               <div key={id} className={`bg-darkCard border rounded-xl p-3 transition ${bordeClase}`}>
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex-1 min-w-0">
-                    <div className="font-semibold text-base truncate text-white">{g['Nombre y Apellido']}</div>
-                    <div className="text-sm text-gray-500 mt-0.5">{g.Categoria} · {g.Nivel}</div>
-                  </div>
-                  <div className="flex gap-2 flex-shrink-0">
-                    <button 
-                      onClick={() => marcarEstado(id, 'P')} 
-                      className={`flex items-center gap-1.5 px-4 py-3 rounded-lg font-bold text-sm transition ${
-                        estado === 'P' 
-                          ? 'bg-checkGreen text-white shadow-lg shadow-checkGreen/20' 
-                          : 'bg-darkBg border border-gray-700 text-gray-400 hover:border-checkGreen/50'
-                      }`}
-                    >
-                      <Check className="w-4 h-4" /><span>Presente</span>
-                    </button>
-                    <button 
-                      onClick={() => marcarEstado(id, 'A')} 
-                      className={`flex items-center gap-1.5 px-3 py-2 rounded-lg font-bold text-xs transition ${
-                        estado === 'A' 
-                          ? 'bg-gymRed text-white shadow-lg shadow-gymRed/20' 
-                          : 'bg-darkBg border border-gray-700 text-gray-400 hover:border-gymRed/50'
-                      }`}
-                    >
-                      <X className="w-4 h-4" /><span>Ausente</span>
-                    </button>
-                  </div>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="flex-1 min-w-0">
+                  <div className="font-semibold text-base text-white break-words">{g['Nombre y Apellido']}</div>
+                  <div className="text-sm text-gray-500 mt-0.5">{g.Categoria} · {g.Nivel}</div>
                 </div>
+                <div className="flex gap-2 flex-shrink-0 sm:ml-3">
+                  <button 
+                    onClick={() => marcarEstado(id, 'P')} 
+                    className={`flex items-center gap-1.5 px-4 py-3 rounded-lg font-bold text-sm transition ${
+                      estado === 'P' 
+                        ? 'bg-checkGreen text-white shadow-lg shadow-checkGreen/20' 
+                        : 'bg-darkBg border border-gray-700 text-gray-400 hover:border-checkGreen/50'
+                    }`}
+                  >
+                    <Check className="w-4 h-4" /><span>Presente</span>
+                  </button>
+                  <button 
+                    onClick={() => marcarEstado(id, 'A')} 
+                    className={`flex items-center gap-1.5 px-3 py-2 rounded-lg font-bold text-xs transition ${
+                      estado === 'A' 
+                        ? 'bg-gymRed text-white shadow-lg shadow-gymRed/20' 
+                        : 'bg-darkBg border border-gray-700 text-gray-400 hover:border-gymRed/50'
+                    }`}
+                  >
+                    <X className="w-4 h-4" /><span>Ausente</span>
+                  </button>
+                </div>
+              </div>
               </div>
             );
           })}
