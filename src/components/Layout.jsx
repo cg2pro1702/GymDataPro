@@ -24,6 +24,7 @@ export default function Layout() {
     { to: '/gimnastas', icon: Users, label: 'Gimnastas' },
     { to: '/asistencia', icon: ClipboardCheck, label: 'Asistencia' },
     { to: '/historial', icon: History, label: 'Historial' },
+    
   ];
 
   const menuItems = [
@@ -32,6 +33,7 @@ export default function Layout() {
       { to: '/entrenadores', label: 'Entrenadores', icon: '🏋️' },
       { to: '/grupos', label: 'Grupos', icon: '🏷️' },
       { to: '/usuarios', label: 'Usuarios', icon: '👥' },
+      { to: '/resumen', label: 'Resumen', icon: '📊' },
     ] : []),
   ];
 

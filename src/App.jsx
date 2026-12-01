@@ -11,6 +11,7 @@ import Asistencia from './pages/Asistencia';
 import Historial from './pages/Historial';
 import Usuarios from './pages/Usuarios';
 import Layout from './components/Layout';
+import ResumenGimnastas from './pages/ResumenGimnastas.jsx';
 
 function PrivateRoute({ children }) {
   const { user } = useAuth();
@@ -33,6 +34,7 @@ export default function App() {
               <Route path="asistencia" element={<Asistencia />} />
               <Route path="historial" element={<Historial />} />
               <Route path="usuarios" element={<Usuarios />} />
+              <Route path="/resumen" element={<ResumenGimnastas />} />
             </Route>
           </Routes>
         </BrowserRouter>

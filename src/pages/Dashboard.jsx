@@ -76,6 +76,10 @@ export default function Dashboard() {
       path: '/usuarios', icon: Shield, label: 'Usuarios', desc: 'Administrar',
       color: 'text-gold', bg: 'from-gold/20 to-gold/5', border: 'border-gold/20', visible: isAdmin 
     },
+    { 
+      path: '/resumen', icon: Users, label: 'Resumen', desc: 'Gimnastas por grupo',
+      color: 'text-gold', bg: 'from-gold/20 to-gold/5', border: 'border-gold/20', visible: true 
+    },
   ].filter(i => i.visible);
 
   const hora = new Date().getHours();
